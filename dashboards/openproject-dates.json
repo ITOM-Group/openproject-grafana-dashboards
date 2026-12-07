@@ -382,7 +382,7 @@
     {
       "title": "Reset filters",
       "type": "link",
-      "url": "/d/itomgroup-openproject-dates",
+      "url": "/d/itomgroup-openproject-dates?from=now-30d&to=now&var-project=$__all&var-date_field=status",
       "icon": "bolt",
       "tooltip": "Reset selection and time range to the defaults",
       "targetBlank": false,
@@ -717,7 +717,7 @@
           "links": [
             {
               "title": "Show work packages",
-              "url": "/d/itomgroup-openproject-details?var-title=Due%20in%207%20days&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"7\"]}}&var-date_field=${date_field}&${__url_time_range}"
+              "url": "/d/itomgroup-openproject-details?var-title=Due%20in%207%20days&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t%2B\",\"values\":[\"7\"]}}&var-date_field=${date_field}&${__url_time_range}"
             }
           ]
         },
@@ -803,7 +803,7 @@
           "links": [
             {
               "title": "Show work packages",
-              "url": "/d/itomgroup-openproject-details?var-title=Due%20in%2030%20days&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}"
+              "url": "/d/itomgroup-openproject-details?var-title=Due%20in%2030%20days&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t%2B\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}"
             }
           ]
         },
@@ -1895,7 +1895,7 @@
                 "value": [
                   {
                     "title": "Show work packages",
-                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%207%20days:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"7\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%207%20days:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t%2B\",\"values\":[\"7\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
                   }
                 ]
               }
@@ -1924,7 +1924,7 @@
                 "value": [
                   {
                     "title": "Show work packages",
-                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%2030%20days:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%2030%20days:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t%2B\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
                   }
                 ]
               }
@@ -2526,7 +2526,7 @@
                 "value": [
                   {
                     "title": "Show work packages",
-                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%207%20days:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"7\"]}}&var-date_field=${date_field}&${__url_time_range}"
+                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%207%20days:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t%2B\",\"values\":[\"7\"]}}&var-date_field=${date_field}&${__url_time_range}"
                   }
                 ]
               }
@@ -2555,7 +2555,7 @@
                 "value": [
                   {
                     "title": "Show work packages",
-                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%2030%20days:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}"
+                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%2030%20days:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t%2B\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}"
                   }
                 ]
               }

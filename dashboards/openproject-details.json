@@ -425,6 +425,16 @@
       "url": "${openproject_url}",
       "targetBlank": true,
       "icon": "external link"
+    },
+    {
+      "title": "Reset filters",
+      "type": "link",
+      "url": "/d/itomgroup-openproject-details?from=now-30d&to=now&var-title=Open%20work%20packages&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}}&var-gfield=status&var-gop=*&var-gvalue=&var-subprojects=true&var-date_field=status",
+      "icon": "bolt",
+      "tooltip": "Reset selection and time range to the defaults",
+      "targetBlank": false,
+      "includeVars": false,
+      "keepTime": false
     }
   ],
   "panels": [
@@ -657,7 +667,7 @@
           "links": [
             {
               "title": "Show work packages",
-              "url": "/d/itomgroup-openproject-details?var-title=${title:percentencode}%20%E2%80%BA%20${__data.fields.Value}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"*\",\"values\":[]}},{\"${gfield}\":{\"operator\":\"${gop}\",\"values\":[\"${gvalue}\"]}},${filter:raw}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+              "url": "/d/itomgroup-openproject-details?var-title=${title:percentencode}%20%E2%80%BA%20${__data.fields.Value}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"*\",\"values\":[]}},{\"${gfield}\":{\"operator\":\"${gop}\",\"values\":[\"${gvalue}\"]}},${filter:percentencode}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
             }
           ]
         },
@@ -909,7 +919,7 @@
           "links": [
             {
               "title": "Show work packages",
-              "url": "/d/itomgroup-openproject-details?var-title=${title:percentencode}%20%E2%80%BA%20${__data.fields.Value}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"*\",\"values\":[]}},{\"${gfield}\":{\"operator\":\"${gop}\",\"values\":[\"${gvalue}\"]}},${filter:raw}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=${subprojects}"
+              "url": "/d/itomgroup-openproject-details?var-title=${title:percentencode}%20%E2%80%BA%20${__data.fields.Value}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"*\",\"values\":[]}},{\"${gfield}\":{\"operator\":\"${gop}\",\"values\":[\"${gvalue}\"]}},${filter:percentencode}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=${subprojects}"
             }
           ]
         },
@@ -1180,7 +1190,7 @@
           "links": [
             {
               "title": "Show work packages",
-              "url": "/d/itomgroup-openproject-details?var-title=${title:percentencode}%20%E2%80%BA%20${__data.fields.Value}&var-gfield=status&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"${gfield}\":{\"operator\":\"${gop}\",\"values\":[\"${gvalue}\"]}},${filter:raw}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=${subprojects}"
+              "url": "/d/itomgroup-openproject-details?var-title=${title:percentencode}%20%E2%80%BA%20${__data.fields.Value}&var-gfield=status&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"${gfield}\":{\"operator\":\"${gop}\",\"values\":[\"${gvalue}\"]}},${filter:percentencode}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=${subprojects}"
             }
           ]
         },

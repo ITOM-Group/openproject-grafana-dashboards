@@ -382,7 +382,7 @@
     {
       "title": "Reset filters",
       "type": "link",
-      "url": "/d/itomgroup-openproject-quality",
+      "url": "/d/itomgroup-openproject-quality?from=now-30d&to=now&var-project=$__all&var-date_field=status",
       "icon": "bolt",
       "tooltip": "Reset selection and time range to the defaults",
       "targetBlank": false,

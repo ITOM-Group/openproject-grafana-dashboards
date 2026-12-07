@@ -386,7 +386,7 @@
     {
       "title": "Reset filters",
       "type": "link",
-      "url": "/d/itomgroup-openproject-my-tasks",
+      "url": "/d/itomgroup-openproject-my-tasks?from=now-30d&to=now&var-date_field=status",
       "icon": "bolt",
       "tooltip": "Reset selection and time range to the defaults",
       "targetBlank": false,
@@ -721,7 +721,7 @@
           "links": [
             {
               "title": "Show work packages",
-              "url": "/d/itomgroup-openproject-details?var-title=Due%20in%2014%20days&var-filter={\"assignee\":{\"operator\":\"=\",\"values\":[\"${person}\"]}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"14\"]}}&var-date_field=${date_field}&${__url_time_range}"
+              "url": "/d/itomgroup-openproject-details?var-title=Due%20in%2014%20days&var-filter={\"assignee\":{\"operator\":\"=\",\"values\":[\"${person}\"]}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t%2B\",\"values\":[\"14\"]}}&var-date_field=${date_field}&${__url_time_range}"
             }
           ]
         },
