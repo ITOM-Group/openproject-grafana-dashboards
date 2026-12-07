@@ -1,0 +1,1549 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_OPENPROJECT",
+      "label": "OpenProject (Infinity)",
+      "type": "datasource",
+      "pluginId": "yesoreyeram-infinity-datasource",
+      "pluginName": "Infinity",
+      "description": "Infinity datasource with Basic Auth (user “apikey”, password = OpenProject API token)."
+    },
+    {
+      "name": "VAR_OPENPROJECT_URL",
+      "label": "OpenProject URL",
+      "type": "constant",
+      "value": "https://openproject.example.com",
+      "description": "Base URL of your OpenProject instance, without a trailing slash."
+    }
+  ],
+  "__elements": {},
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "12.0.0"
+    },
+    {
+      "type": "datasource",
+      "id": "yesoreyeram-infinity-datasource",
+      "name": "Infinity",
+      "version": "4.0.0"
+    },
+    {
+      "type": "panel",
+      "id": "barchart",
+      "name": "Bar chart",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "stat",
+      "name": "Stat",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "table",
+      "name": "Table",
+      "version": ""
+    }
+  ],
+  "id": null,
+  "uid": "itomgroup-openproject-details",
+  "title": "OpenProject – Details",
+  "description": "Work packages behind a clicked key figure, bar or table cell of the other OpenProject dashboards. Published by ITOM Group. Requires the Infinity datasource.",
+  "tags": [
+    "openproject",
+    "itom-group"
+  ],
+  "timezone": "browser",
+  "editable": true,
+  "graphTooltip": 0,
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "refresh": "15m",
+  "schemaVersion": 41,
+  "templating": {
+    "list": [
+      {
+        "type": "constant",
+        "name": "openproject_url",
+        "label": "OpenProject URL",
+        "hide": 2,
+        "query": "${VAR_OPENPROJECT_URL}",
+        "skipUrlSync": true
+      },
+      {
+        "type": "query",
+        "name": "status_new",
+        "label": "Status: New",
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_OPENPROJECT}"
+        },
+        "query": {
+          "queryType": "infinity",
+          "refId": "variable",
+          "infinityQuery": {
+            "refId": "variable",
+            "type": "json",
+            "source": "url",
+            "format": "table",
+            "parser": "backend",
+            "url": "${openproject_url}/api/v3/statuses",
+            "url_options": {
+              "method": "GET",
+              "data": "",
+              "params": [
+                {
+                  "key": "pageSize",
+                  "value": "1000"
+                }
+              ]
+            },
+            "root_selector": "_embedded.elements",
+            "columns": [
+              {
+                "selector": "name",
+                "text": "__text",
+                "type": "string"
+              },
+              {
+                "selector": "id",
+                "text": "__value",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "sort": 5,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "regex": "/^(?:New)$/",
+        "regexApplyTo": "text",
+        "hide": 2
+      },
+      {
+        "type": "query",
+        "name": "status_in_progress",
+        "label": "Status: In progress",
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_OPENPROJECT}"
+        },
+        "query": {
+          "queryType": "infinity",
+          "refId": "variable",
+          "infinityQuery": {
+            "refId": "variable",
+            "type": "json",
+            "source": "url",
+            "format": "table",
+            "parser": "backend",
+            "url": "${openproject_url}/api/v3/statuses",
+            "url_options": {
+              "method": "GET",
+              "data": "",
+              "params": [
+                {
+                  "key": "pageSize",
+                  "value": "1000"
+                }
+              ]
+            },
+            "root_selector": "_embedded.elements",
+            "columns": [
+              {
+                "selector": "name",
+                "text": "__text",
+                "type": "string"
+              },
+              {
+                "selector": "id",
+                "text": "__value",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "sort": 5,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "regex": "/^(?:In progress)$/",
+        "regexApplyTo": "text",
+        "hide": 2
+      },
+      {
+        "type": "query",
+        "name": "priority_high",
+        "label": "High priority",
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_OPENPROJECT}"
+        },
+        "query": {
+          "queryType": "infinity",
+          "refId": "variable",
+          "infinityQuery": {
+            "refId": "variable",
+            "type": "json",
+            "source": "url",
+            "format": "table",
+            "parser": "backend",
+            "url": "${openproject_url}/api/v3/priorities",
+            "url_options": {
+              "method": "GET",
+              "data": "",
+              "params": [
+                {
+                  "key": "pageSize",
+                  "value": "1000"
+                }
+              ]
+            },
+            "root_selector": "_embedded.elements",
+            "columns": [
+              {
+                "selector": "name",
+                "text": "__text",
+                "type": "string"
+              },
+              {
+                "selector": "id",
+                "text": "__value",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "sort": 5,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "regex": "/^(?:High|Immediate)$/",
+        "regexApplyTo": "text",
+        "hide": 2
+      },
+      {
+        "type": "textbox",
+        "name": "title",
+        "hide": 2,
+        "query": "Open work packages",
+        "current": {
+          "text": "Open work packages",
+          "value": "Open work packages"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "Open work packages",
+            "value": "Open work packages"
+          }
+        ]
+      },
+      {
+        "type": "textbox",
+        "name": "filter",
+        "hide": 2,
+        "query": "{\"status\":{\"operator\":\"o\",\"values\":[]}}",
+        "current": {
+          "text": "{\"status\":{\"operator\":\"o\",\"values\":[]}}",
+          "value": "{\"status\":{\"operator\":\"o\",\"values\":[]}}"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "{\"status\":{\"operator\":\"o\",\"values\":[]}}",
+            "value": "{\"status\":{\"operator\":\"o\",\"values\":[]}}"
+          }
+        ]
+      },
+      {
+        "type": "textbox",
+        "name": "gfield",
+        "hide": 2,
+        "query": "status",
+        "current": {
+          "text": "status",
+          "value": "status"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "status",
+            "value": "status"
+          }
+        ]
+      },
+      {
+        "type": "textbox",
+        "name": "gop",
+        "hide": 2,
+        "query": "*",
+        "current": {
+          "text": "*",
+          "value": "*"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "*",
+            "value": "*"
+          }
+        ]
+      },
+      {
+        "type": "textbox",
+        "name": "gvalue",
+        "hide": 2,
+        "query": "",
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "type": "textbox",
+        "name": "subprojects",
+        "hide": 2,
+        "query": "true",
+        "current": {
+          "text": "true",
+          "value": "true"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "true",
+            "value": "true"
+          }
+        ]
+      },
+      {
+        "type": "custom",
+        "name": "date_field",
+        "label": "Time range applies to",
+        "multi": false,
+        "includeAll": false,
+        "query": "no filter : status,Due date : dueDate,Start date : startDate,Active in range : datesInterval,Created : createdAt,Updated : updatedAt",
+        "options": [
+          {
+            "text": "no filter",
+            "value": "status",
+            "selected": true
+          },
+          {
+            "text": "Due date",
+            "value": "dueDate",
+            "selected": false
+          },
+          {
+            "text": "Start date",
+            "value": "startDate",
+            "selected": false
+          },
+          {
+            "text": "Active in range",
+            "value": "datesInterval",
+            "selected": false
+          },
+          {
+            "text": "Created",
+            "value": "createdAt",
+            "selected": false
+          },
+          {
+            "text": "Updated",
+            "value": "updatedAt",
+            "selected": false
+          }
+        ],
+        "current": {
+          "selected": true,
+          "text": "no filter",
+          "value": "status"
+        }
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [
+    {
+      "title": "OpenProject dashboards",
+      "type": "dashboards",
+      "tags": [
+        "openproject"
+      ],
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": false
+    },
+    {
+      "title": "OpenProject",
+      "type": "link",
+      "url": "${openproject_url}",
+      "targetBlank": true,
+      "icon": "external link"
+    }
+  ],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Count",
+      "description": "Work packages in the selection.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"status\": {\"operator\": \"*\", \"values\": []}}, {\"${gfield}\": {\"operator\": \"${gop}\", \"values\": [\"${gvalue}\"]}}, ${filter:raw}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "select",
+                "value": "total"
+              },
+              {
+                "key": "includeSubprojects",
+                "value": "${subprojects}"
+              }
+            ]
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "total",
+              "text": "Count",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Count$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "links": []
+        },
+        "overrides": []
+      },
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 8
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "By project",
+      "description": "Click to narrow down further.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"status\": {\"operator\": \"*\", \"values\": []}}, {\"${gfield}\": {\"operator\": \"${gop}\", \"values\": [\"${gvalue}\"]}}, ${filter:raw}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "project"
+              },
+              {
+                "key": "includeSubprojects",
+                "value": "${subprojects}"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Count",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Link",
+            "format": "regexp",
+            "regExp": "/(?<ref>\\d+)$/",
+            "replace": false
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "ref",
+                "destinationType": "number"
+              }
+            ]
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "gid",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "ref"
+              ]
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "op",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "gid"
+              ]
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Count",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "xField": "Value",
+        "showValue": "always",
+        "legend": {
+          "showLegend": false
+        },
+        "barWidth": 0.8,
+        "groupWidth": 0.7,
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "min": 0,
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=${title:percentencode}%20%E2%80%BA%20${__data.fields.Value}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"*\",\"values\":[]}},{\"${gfield}\":{\"operator\":\"${gop}\",\"values\":[\"${gvalue}\"]}},${filter:raw}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^(Link|ref|gid|op)( [A-Z])?$/"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": true,
+                  "tooltip": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "op"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "nan",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": -1000000000000000.0,
+                      "to": 1000000000000000.0,
+                      "result": {
+                        "text": "="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gid"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          }
+        ]
+      },
+      "id": 2,
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 7,
+        "h": 8
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "By assignee",
+      "description": "Click to narrow down further.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"status\": {\"operator\": \"*\", \"values\": []}}, {\"${gfield}\": {\"operator\": \"${gop}\", \"values\": [\"${gvalue}\"]}}, ${filter:raw}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "assignee"
+              },
+              {
+                "key": "includeSubprojects",
+                "value": "${subprojects}"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Count",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Link",
+            "format": "regexp",
+            "regExp": "/(?<ref>\\d+)$/",
+            "replace": false
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "ref",
+                "destinationType": "number"
+              }
+            ]
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "gid",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "ref"
+              ]
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "op",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "gid"
+              ]
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Count",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "xField": "Value",
+        "showValue": "always",
+        "legend": {
+          "showLegend": false
+        },
+        "barWidth": 0.8,
+        "groupWidth": 0.7,
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "min": 0,
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=${title:percentencode}%20%E2%80%BA%20${__data.fields.Value}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"*\",\"values\":[]}},{\"${gfield}\":{\"operator\":\"${gop}\",\"values\":[\"${gvalue}\"]}},${filter:raw}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=${subprojects}"
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^(Link|ref|gid|op)( [A-Z])?$/"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": true,
+                  "tooltip": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "op"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "nan",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": -1000000000000000.0,
+                      "to": 1000000000000000.0,
+                      "result": {
+                        "text": "="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gid"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          }
+        ]
+      },
+      "id": 3,
+      "gridPos": {
+        "x": 11,
+        "y": 0,
+        "w": 7,
+        "h": 8
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "By status",
+      "description": "Click to narrow down further.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"status\": {\"operator\": \"*\", \"values\": []}}, {\"${gfield}\": {\"operator\": \"${gop}\", \"values\": [\"${gvalue}\"]}}, ${filter:raw}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "status"
+              },
+              {
+                "key": "includeSubprojects",
+                "value": "${subprojects}"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Count",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Link",
+            "format": "regexp",
+            "regExp": "/(?<ref>\\d+)$/",
+            "replace": false
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "ref",
+                "destinationType": "number"
+              }
+            ]
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "gid",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "ref"
+              ]
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "op",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "gid"
+              ]
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Count",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "xField": "Value",
+        "showValue": "always",
+        "legend": {
+          "showLegend": false
+        },
+        "barWidth": 0.8,
+        "groupWidth": 0.7,
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "min": 0,
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=${title:percentencode}%20%E2%80%BA%20${__data.fields.Value}&var-gfield=status&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"${gfield}\":{\"operator\":\"${gop}\",\"values\":[\"${gvalue}\"]}},${filter:raw}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=${subprojects}"
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Value"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^(Link|ref|gid|op)( [A-Z])?$/"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": true,
+                  "tooltip": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "op"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "nan",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": -1000000000000000.0,
+                      "to": 1000000000000000.0,
+                      "result": {
+                        "text": "="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gid"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          }
+        ]
+      },
+      "id": 4,
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 8
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "table",
+      "title": "${title}",
+      "description": "Selection from another OpenProject dashboard. Use the browser’s back button to return. Click ID or subject to open OpenProject.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"status\": {\"operator\": \"*\", \"values\": []}}, {\"${gfield}\": {\"operator\": \"${gop}\", \"values\": [\"${gvalue}\"]}}, ${filter:raw}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1000"
+              },
+              {
+                "key": "sortBy",
+                "value": "[[\"dueDate\",\"asc\"]]"
+              },
+              {
+                "key": "select",
+                "value": "total,elements/id,elements/subject,elements/project,elements/status,elements/type,elements/assignee,elements/responsible,elements/startDate,elements/dueDate"
+              },
+              {
+                "key": "includeSubprojects",
+                "value": "${subprojects}"
+              }
+            ]
+          },
+          "root_selector": "_embedded.elements",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "ID",
+              "type": "number"
+            },
+            {
+              "selector": "subject",
+              "text": "Subject",
+              "type": "string"
+            },
+            {
+              "selector": "_links.project.title",
+              "text": "Project",
+              "type": "string"
+            },
+            {
+              "selector": "_links.type.title",
+              "text": "Type",
+              "type": "string"
+            },
+            {
+              "selector": "_links.status.title",
+              "text": "Status",
+              "type": "string"
+            },
+            {
+              "selector": "_links.assignee.title",
+              "text": "Assignee",
+              "type": "string"
+            },
+            {
+              "selector": "_links.responsible.title",
+              "text": "Accountable",
+              "type": "string"
+            },
+            {
+              "selector": "startDate",
+              "text": "Start",
+              "type": "string"
+            },
+            {
+              "selector": "dueDate",
+              "text": "Due",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": true,
+          "reducer": [
+            "count"
+          ],
+          "fields": [
+            "ID"
+          ],
+          "countRows": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "filterable": true,
+            "align": "auto",
+            "minWidth": 90
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Subject"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Assignee"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Accountable"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "ID": 0,
+              "Subject": 1,
+              "Project": 2,
+              "Type": 3,
+              "Status": 4,
+              "Assignee": 5,
+              "Accountable": 6,
+              "Start": 7,
+              "Due": 8
+            }
+          }
+        }
+      ],
+      "id": 5,
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 22
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    }
+  ]
+}

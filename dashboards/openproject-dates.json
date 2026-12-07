@@ -1,0 +1,4688 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_OPENPROJECT",
+      "label": "OpenProject (Infinity)",
+      "type": "datasource",
+      "pluginId": "yesoreyeram-infinity-datasource",
+      "pluginName": "Infinity",
+      "description": "Infinity datasource with Basic Auth (user “apikey”, password = OpenProject API token)."
+    },
+    {
+      "name": "VAR_OPENPROJECT_URL",
+      "label": "OpenProject URL",
+      "type": "constant",
+      "value": "https://openproject.example.com",
+      "description": "Base URL of your OpenProject instance, without a trailing slash."
+    }
+  ],
+  "__elements": {},
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "12.0.0"
+    },
+    {
+      "type": "datasource",
+      "id": "yesoreyeram-infinity-datasource",
+      "name": "Infinity",
+      "version": "4.0.0"
+    },
+    {
+      "type": "panel",
+      "id": "stat",
+      "name": "Stat",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "table",
+      "name": "Table",
+      "version": ""
+    }
+  ],
+  "id": null,
+  "uid": "itomgroup-openproject-dates",
+  "title": "OpenProject – Dates & deadlines",
+  "description": "Schedule health of work packages: overdue, due soon, not started, incompletely scheduled, very long duration. Published by ITOM Group. Requires the Infinity datasource.",
+  "tags": [
+    "openproject",
+    "itom-group"
+  ],
+  "timezone": "browser",
+  "editable": true,
+  "graphTooltip": 0,
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "refresh": "15m",
+  "schemaVersion": 41,
+  "templating": {
+    "list": [
+      {
+        "type": "constant",
+        "name": "openproject_url",
+        "label": "OpenProject URL",
+        "hide": 2,
+        "query": "${VAR_OPENPROJECT_URL}",
+        "skipUrlSync": true
+      },
+      {
+        "type": "query",
+        "name": "status_new",
+        "label": "Status: New",
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_OPENPROJECT}"
+        },
+        "query": {
+          "queryType": "infinity",
+          "refId": "variable",
+          "infinityQuery": {
+            "refId": "variable",
+            "type": "json",
+            "source": "url",
+            "format": "table",
+            "parser": "backend",
+            "url": "${openproject_url}/api/v3/statuses",
+            "url_options": {
+              "method": "GET",
+              "data": "",
+              "params": [
+                {
+                  "key": "pageSize",
+                  "value": "1000"
+                }
+              ]
+            },
+            "root_selector": "_embedded.elements",
+            "columns": [
+              {
+                "selector": "name",
+                "text": "__text",
+                "type": "string"
+              },
+              {
+                "selector": "id",
+                "text": "__value",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "sort": 5,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "regex": "/^(?:New)$/",
+        "regexApplyTo": "text",
+        "hide": 2
+      },
+      {
+        "type": "query",
+        "name": "status_in_progress",
+        "label": "Status: In progress",
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_OPENPROJECT}"
+        },
+        "query": {
+          "queryType": "infinity",
+          "refId": "variable",
+          "infinityQuery": {
+            "refId": "variable",
+            "type": "json",
+            "source": "url",
+            "format": "table",
+            "parser": "backend",
+            "url": "${openproject_url}/api/v3/statuses",
+            "url_options": {
+              "method": "GET",
+              "data": "",
+              "params": [
+                {
+                  "key": "pageSize",
+                  "value": "1000"
+                }
+              ]
+            },
+            "root_selector": "_embedded.elements",
+            "columns": [
+              {
+                "selector": "name",
+                "text": "__text",
+                "type": "string"
+              },
+              {
+                "selector": "id",
+                "text": "__value",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "sort": 5,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "regex": "/^(?:In progress)$/",
+        "regexApplyTo": "text",
+        "hide": 2
+      },
+      {
+        "type": "query",
+        "name": "priority_high",
+        "label": "High priority",
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_OPENPROJECT}"
+        },
+        "query": {
+          "queryType": "infinity",
+          "refId": "variable",
+          "infinityQuery": {
+            "refId": "variable",
+            "type": "json",
+            "source": "url",
+            "format": "table",
+            "parser": "backend",
+            "url": "${openproject_url}/api/v3/priorities",
+            "url_options": {
+              "method": "GET",
+              "data": "",
+              "params": [
+                {
+                  "key": "pageSize",
+                  "value": "1000"
+                }
+              ]
+            },
+            "root_selector": "_embedded.elements",
+            "columns": [
+              {
+                "selector": "name",
+                "text": "__text",
+                "type": "string"
+              },
+              {
+                "selector": "id",
+                "text": "__value",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "sort": 5,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "regex": "/^(?:High|Immediate)$/",
+        "regexApplyTo": "text",
+        "hide": 2
+      },
+      {
+        "type": "query",
+        "name": "project",
+        "label": "Project",
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "${DS_OPENPROJECT}"
+        },
+        "query": {
+          "queryType": "infinity",
+          "refId": "variable",
+          "infinityQuery": {
+            "refId": "variable",
+            "type": "json",
+            "source": "url",
+            "format": "table",
+            "parser": "backend",
+            "url": "${openproject_url}/api/v3/projects",
+            "url_options": {
+              "method": "GET",
+              "data": "",
+              "params": [
+                {
+                  "key": "pageSize",
+                  "value": "1000"
+                },
+                {
+                  "key": "filters",
+                  "value": "[{\"active\":{\"operator\":\"=\",\"values\":[\"t\"]}}]"
+                }
+              ]
+            },
+            "root_selector": "_embedded.elements",
+            "columns": [
+              {
+                "selector": "name",
+                "text": "__text",
+                "type": "string"
+              },
+              {
+                "selector": "id",
+                "text": "__value",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "sort": 5,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      },
+      {
+        "type": "custom",
+        "name": "date_field",
+        "label": "Time range applies to",
+        "multi": false,
+        "includeAll": false,
+        "query": "no filter : status,Due date : dueDate,Start date : startDate,Active in range : datesInterval,Created : createdAt,Updated : updatedAt",
+        "options": [
+          {
+            "text": "no filter",
+            "value": "status",
+            "selected": true
+          },
+          {
+            "text": "Due date",
+            "value": "dueDate",
+            "selected": false
+          },
+          {
+            "text": "Start date",
+            "value": "startDate",
+            "selected": false
+          },
+          {
+            "text": "Active in range",
+            "value": "datesInterval",
+            "selected": false
+          },
+          {
+            "text": "Created",
+            "value": "createdAt",
+            "selected": false
+          },
+          {
+            "text": "Updated",
+            "value": "updatedAt",
+            "selected": false
+          }
+        ],
+        "current": {
+          "selected": true,
+          "text": "no filter",
+          "value": "status"
+        }
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [
+    {
+      "title": "OpenProject dashboards",
+      "type": "dashboards",
+      "tags": [
+        "openproject"
+      ],
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": false
+    },
+    {
+      "title": "OpenProject",
+      "type": "link",
+      "url": "${openproject_url}",
+      "targetBlank": true,
+      "icon": "external link"
+    },
+    {
+      "title": "Reset filters",
+      "type": "link",
+      "url": "/d/itomgroup-openproject-dates",
+      "icon": "bolt",
+      "tooltip": "Reset selection and time range to the defaults",
+      "targetBlank": false,
+      "includeVars": false,
+      "keepTime": false
+    }
+  ],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Overdue",
+      "description": "Open and due yesterday or earlier.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "select",
+                "value": "total"
+              }
+            ]
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "total",
+              "text": "Count",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Count$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Overdue&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"1\"]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Overdue > 7 days",
+      "description": "Open and due more than 7 days ago.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"8\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "select",
+                "value": "total"
+              }
+            ]
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "total",
+              "text": "Count",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Count$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "dark-red"
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Overdue%20%3E%207%20days&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"8\"]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "id": 2,
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Overdue > 30 days",
+      "description": "Open and due more than 30 days ago.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"31\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "select",
+                "value": "total"
+              }
+            ]
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "total",
+              "text": "Count",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Count$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "dark-red"
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Overdue%20%3E%2030%20days&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"31\"]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "id": 3,
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Due in 7 days",
+      "description": "Due between today and 7 days from now.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t+\", \"values\": [\"7\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "select",
+                "value": "total"
+              }
+            ]
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "total",
+              "text": "Count",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Count$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Due%20in%207%20days&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"7\"]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Due in 30 days",
+      "description": "Due between today and 30 days from now.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t+\", \"values\": [\"30\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "select",
+                "value": "total"
+              }
+            ]
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "total",
+              "text": "Count",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Count$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "yellow"
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Due%20in%2030%20days&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "id": 5,
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Start passed, still “New”",
+      "description": "Start date yesterday or earlier, still in a “New” status: not started.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"=\", \"values\": ${status_new:json}}}, {\"startDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "select",
+                "value": "total"
+              }
+            ]
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "total",
+              "text": "Count",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Count$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Start%20passed%2C%20still%20%E2%80%9CNew%E2%80%9D&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"=\",\"values\":${status_new:json}}},{\"startDate\":{\"operator\":\"<t-\",\"values\":[\"1\"]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "id": 6,
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Due date without start date",
+      "description": "Open, due date set, start date missing.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}, {\"startDate\": {\"operator\": \"!*\", \"values\": []}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "select",
+                "value": "total"
+              }
+            ]
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "total",
+              "text": "Count",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Count$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Due%20date%20without%20start%20date&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<>d\",\"values\":[\"1900-01-01\",\"\"]}},{\"startDate\":{\"operator\":\"!*\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "id": 7,
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Start date without due date",
+      "description": "Open, start date set, due date missing.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"startDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}, {\"dueDate\": {\"operator\": \"!*\", \"values\": []}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "select",
+                "value": "total"
+              }
+            ]
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "total",
+              "text": "Count",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Count$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Start%20date%20without%20due%20date&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"startDate\":{\"operator\":\"<>d\",\"values\":[\"1900-01-01\",\"\"]}},{\"dueDate\":{\"operator\":\"!*\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "id": 8,
+      "gridPos": {
+        "x": 6,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Duration > 90 days",
+      "description": "Open, more than 90 days from start to due date: candidates for splitting.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"startDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}, {\"dueDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1000"
+              },
+              {
+                "key": "sortBy",
+                "value": "[[\"dueDate\",\"asc\"]]"
+              },
+              {
+                "key": "select",
+                "value": "total,elements/id,elements/subject,elements/project,elements/status,elements/type,elements/assignee,elements/responsible,elements/startDate,elements/dueDate"
+              }
+            ]
+          },
+          "root_selector": "_embedded.elements",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "ID",
+              "type": "number"
+            },
+            {
+              "selector": "subject",
+              "text": "Subject",
+              "type": "string"
+            },
+            {
+              "selector": "_links.project.title",
+              "text": "Project",
+              "type": "string"
+            },
+            {
+              "selector": "_links.type.title",
+              "text": "Type",
+              "type": "string"
+            },
+            {
+              "selector": "_links.status.title",
+              "text": "Status",
+              "type": "string"
+            },
+            {
+              "selector": "_links.assignee.title",
+              "text": "Assignee",
+              "type": "string"
+            },
+            {
+              "selector": "_links.responsible.title",
+              "text": "Accountable",
+              "type": "string"
+            },
+            {
+              "selector": "startDate",
+              "text": "Start",
+              "type": "string"
+            },
+            {
+              "selector": "dueDate",
+              "text": "Due",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "Start",
+                "destinationType": "time",
+                "dateFormat": "YYYY-MM-DD"
+              },
+              {
+                "targetField": "Due",
+                "destinationType": "time",
+                "dateFormat": "YYYY-MM-DD"
+              }
+            ]
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Duration ms",
+            "replaceFields": false,
+            "binary": {
+              "left": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Due"
+                }
+              },
+              "operator": "-",
+              "right": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Start"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Days",
+            "replaceFields": false,
+            "binary": {
+              "left": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Duration ms"
+                }
+              },
+              "operator": "/",
+              "right": {
+                "fixed": "86400000"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Duration ms": true,
+              "Accountable": true
+            }
+          }
+        },
+        {
+          "id": "filterByValue",
+          "options": {
+            "type": "include",
+            "match": "all",
+            "filters": [
+              {
+                "fieldName": "Days",
+                "config": {
+                  "id": "greater",
+                  "options": {
+                    "value": 90
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "count"
+          ],
+          "fields": "/^ID$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "0",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-dates?viewPanel=panel-19&${__all_variables}&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "id": 9,
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Active in time range",
+      "description": "Open, start to due date overlaps the time range above.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"startDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}, {\"dueDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}, {\"datesInterval\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "select",
+                "value": "total"
+              }
+            ]
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "total",
+              "text": "Count",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Count$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Active%20in%20time%20range&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"startDate\":{\"operator\":\"<>d\",\"values\":[\"1900-01-01\",\"\"]}},{\"dueDate\":{\"operator\":\"<>d\",\"values\":[\"1900-01-01\",\"\"]}},{\"datesInterval\":{\"operator\":\"<>d\",\"values\":[\"${__from:date:YYYY-MM-DD}\",\"${__to:date:YYYY-MM-DD}\"]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "id": 10,
+      "gridPos": {
+        "x": 18,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Dates by project",
+      "description": "Open work packages by schedule status. Darker means more. Totals at the bottom.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "project"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Overdue",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"8\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "project"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Overdue > 7 days",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"31\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "project"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Overdue > 30 days",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t+\", \"values\": [\"7\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "project"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Due in 7 days",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "refId": "E",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t+\", \"values\": [\"30\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "project"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Due in 30 days",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Link",
+            "format": "regexp",
+            "regExp": "/(?<ref>\\d+)$/",
+            "replace": false
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "ref",
+                "destinationType": "number"
+              }
+            ]
+          }
+        },
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "Value",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "gid",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "ref",
+                "ref A",
+                "ref B",
+                "ref C",
+                "ref D",
+                "ref E"
+              ]
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "op",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "gid"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "Value": "Project",
+              "Overdue A": "Overdue",
+              "Overdue > 7 days B": "Overdue > 7 days",
+              "Overdue > 30 days C": "Overdue > 30 days",
+              "Due in 7 days D": "Due in 7 days",
+              "Due in 30 days E": "Due in 30 days"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Overdue",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": true,
+          "reducer": [
+            "sum"
+          ],
+          "fields": [
+            "Overdue",
+            "Overdue > 7 days",
+            "Overdue > 30 days",
+            "Due in 7 days",
+            "Due in 30 days"
+          ]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "noValue": "0",
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "0"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Project"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Overdue:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"1\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Overdue"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Overdue:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"1\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Overdue > 7 days"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-GrYlRd"
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Overdue%20%3E%207%20days:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"8\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Overdue > 30 days"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-GrYlRd"
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Overdue%20%3E%2030%20days:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"31\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Due in 7 days"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-GrYlRd"
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%207%20days:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"7\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Due in 30 days"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-GrYlRd"
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%2030%20days:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^(Link|ref|gid|op)( [A-Z])?$/"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "op"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "nan",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": -1000000000000000.0,
+                      "to": 1000000000000000.0,
+                      "result": {
+                        "text": "="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gid"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          }
+        ]
+      },
+      "id": 11,
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Dates by assignee",
+      "description": "Workload outlook: what is overdue or due soon, and for whom?",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "assignee"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Overdue",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"8\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "assignee"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Overdue > 7 days",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"31\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "assignee"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Overdue > 30 days",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t+\", \"values\": [\"7\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "assignee"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Due in 7 days",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "refId": "E",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t+\", \"values\": [\"30\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1"
+              },
+              {
+                "key": "groupBy",
+                "value": "assignee"
+              }
+            ]
+          },
+          "root_selector": "groups",
+          "columns": [
+            {
+              "selector": "value",
+              "text": "Value",
+              "type": "string"
+            },
+            {
+              "selector": "count",
+              "text": "Due in 30 days",
+              "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Link",
+            "format": "regexp",
+            "regExp": "/(?<ref>\\d+)$/",
+            "replace": false
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "ref",
+                "destinationType": "number"
+              }
+            ]
+          }
+        },
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "Value",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "gid",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "ref",
+                "ref A",
+                "ref B",
+                "ref C",
+                "ref D",
+                "ref E"
+              ]
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "op",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "gid"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "Value": "Person",
+              "Overdue A": "Overdue",
+              "Overdue > 7 days B": "Overdue > 7 days",
+              "Overdue > 30 days C": "Overdue > 30 days",
+              "Due in 7 days D": "Due in 7 days",
+              "Due in 30 days E": "Due in 30 days"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Overdue",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": true,
+          "reducer": [
+            "sum"
+          ],
+          "fields": [
+            "Overdue",
+            "Overdue > 7 days",
+            "Overdue > 30 days",
+            "Due in 7 days",
+            "Due in 30 days"
+          ]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "noValue": "0",
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "0"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Person"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Overdue:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"1\"]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Overdue"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Overdue:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"1\"]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Overdue > 7 days"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-GrYlRd"
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Overdue%20%3E%207%20days:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"8\"]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Overdue > 30 days"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-GrYlRd"
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Overdue%20%3E%2030%20days:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"31\"]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Due in 7 days"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-GrYlRd"
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%207%20days:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"7\"]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Due in 30 days"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-GrYlRd"
+                }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Due%20in%2030%20days:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t+\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^(Link|ref|gid|op)( [A-Z])?$/"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "op"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "nan",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": -1000000000000000.0,
+                      "to": 1000000000000000.0,
+                      "result": {
+                        "text": "="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gid"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          }
+        ]
+      },
+      "id": 12,
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Active in the selected time range",
+      "description": "Open work packages with start and due date whose schedule overlaps the time range above. Sorted by start; “Days” = due date − start date.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"startDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}, {\"dueDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}, {\"datesInterval\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1000"
+              },
+              {
+                "key": "sortBy",
+                "value": "[[\"startDate\",\"asc\"]]"
+              },
+              {
+                "key": "select",
+                "value": "total,elements/id,elements/subject,elements/project,elements/status,elements/type,elements/assignee,elements/responsible,elements/startDate,elements/dueDate"
+              }
+            ]
+          },
+          "root_selector": "_embedded.elements",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "ID",
+              "type": "number"
+            },
+            {
+              "selector": "subject",
+              "text": "Subject",
+              "type": "string"
+            },
+            {
+              "selector": "_links.project.title",
+              "text": "Project",
+              "type": "string"
+            },
+            {
+              "selector": "_links.type.title",
+              "text": "Type",
+              "type": "string"
+            },
+            {
+              "selector": "_links.status.title",
+              "text": "Status",
+              "type": "string"
+            },
+            {
+              "selector": "_links.assignee.title",
+              "text": "Assignee",
+              "type": "string"
+            },
+            {
+              "selector": "_links.responsible.title",
+              "text": "Accountable",
+              "type": "string"
+            },
+            {
+              "selector": "startDate",
+              "text": "Start",
+              "type": "string"
+            },
+            {
+              "selector": "dueDate",
+              "text": "Due",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": true,
+          "reducer": [
+            "count"
+          ],
+          "fields": [
+            "ID"
+          ],
+          "countRows": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "filterable": true,
+            "align": "auto",
+            "minWidth": 90
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Subject"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Assignee"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Accountable"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Start"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Due"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Days"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "ID": 0,
+              "Subject": 1,
+              "Project": 2,
+              "Type": 3,
+              "Status": 4,
+              "Assignee": 5,
+              "Accountable": 6,
+              "Start": 7,
+              "Due": 8
+            }
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "Start",
+                "destinationType": "time",
+                "dateFormat": "YYYY-MM-DD"
+              },
+              {
+                "targetField": "Due",
+                "destinationType": "time",
+                "dateFormat": "YYYY-MM-DD"
+              }
+            ]
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Duration ms",
+            "replaceFields": false,
+            "binary": {
+              "left": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Due"
+                }
+              },
+              "operator": "-",
+              "right": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Start"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Days",
+            "replaceFields": false,
+            "binary": {
+              "left": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Duration ms"
+                }
+              },
+              "operator": "/",
+              "right": {
+                "fixed": "86400000"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Duration ms": true,
+              "Accountable": true
+            }
+          }
+        }
+      ],
+      "id": 13,
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 24,
+        "h": 14
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Overdue work packages",
+      "description": "Oldest due date first.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1000"
+              },
+              {
+                "key": "sortBy",
+                "value": "[[\"dueDate\",\"asc\"]]"
+              },
+              {
+                "key": "select",
+                "value": "total,elements/id,elements/subject,elements/project,elements/status,elements/type,elements/assignee,elements/responsible,elements/startDate,elements/dueDate"
+              }
+            ]
+          },
+          "root_selector": "_embedded.elements",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "ID",
+              "type": "number"
+            },
+            {
+              "selector": "subject",
+              "text": "Subject",
+              "type": "string"
+            },
+            {
+              "selector": "_links.project.title",
+              "text": "Project",
+              "type": "string"
+            },
+            {
+              "selector": "_links.type.title",
+              "text": "Type",
+              "type": "string"
+            },
+            {
+              "selector": "_links.status.title",
+              "text": "Status",
+              "type": "string"
+            },
+            {
+              "selector": "_links.assignee.title",
+              "text": "Assignee",
+              "type": "string"
+            },
+            {
+              "selector": "_links.responsible.title",
+              "text": "Accountable",
+              "type": "string"
+            },
+            {
+              "selector": "startDate",
+              "text": "Start",
+              "type": "string"
+            },
+            {
+              "selector": "dueDate",
+              "text": "Due",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": true,
+          "reducer": [
+            "count"
+          ],
+          "fields": [
+            "ID"
+          ],
+          "countRows": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "filterable": true,
+            "align": "auto",
+            "minWidth": 90
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Subject"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Assignee"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Accountable"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "ID": 0,
+              "Subject": 1,
+              "Project": 2,
+              "Type": 3,
+              "Status": 4,
+              "Assignee": 5,
+              "Accountable": 6,
+              "Start": 7,
+              "Due": 8
+            }
+          }
+        }
+      ],
+      "id": 14,
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Due in the next 30 days",
+      "description": null,
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t+\", \"values\": [\"30\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1000"
+              },
+              {
+                "key": "sortBy",
+                "value": "[[\"dueDate\",\"asc\"]]"
+              },
+              {
+                "key": "select",
+                "value": "total,elements/id,elements/subject,elements/project,elements/status,elements/type,elements/assignee,elements/responsible,elements/startDate,elements/dueDate"
+              }
+            ]
+          },
+          "root_selector": "_embedded.elements",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "ID",
+              "type": "number"
+            },
+            {
+              "selector": "subject",
+              "text": "Subject",
+              "type": "string"
+            },
+            {
+              "selector": "_links.project.title",
+              "text": "Project",
+              "type": "string"
+            },
+            {
+              "selector": "_links.type.title",
+              "text": "Type",
+              "type": "string"
+            },
+            {
+              "selector": "_links.status.title",
+              "text": "Status",
+              "type": "string"
+            },
+            {
+              "selector": "_links.assignee.title",
+              "text": "Assignee",
+              "type": "string"
+            },
+            {
+              "selector": "_links.responsible.title",
+              "text": "Accountable",
+              "type": "string"
+            },
+            {
+              "selector": "startDate",
+              "text": "Start",
+              "type": "string"
+            },
+            {
+              "selector": "dueDate",
+              "text": "Due",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": true,
+          "reducer": [
+            "count"
+          ],
+          "fields": [
+            "ID"
+          ],
+          "countRows": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "filterable": true,
+            "align": "auto",
+            "minWidth": 90
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Subject"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Assignee"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Accountable"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "ID": 0,
+              "Subject": 1,
+              "Project": 2,
+              "Type": 3,
+              "Status": 4,
+              "Assignee": 5,
+              "Accountable": 6,
+              "Start": 7,
+              "Due": 8
+            }
+          }
+        }
+      ],
+      "id": 15,
+      "gridPos": {
+        "x": 0,
+        "y": 50,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Start passed, still “New”",
+      "description": "Oldest start first. Start, reschedule or update the status.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"=\", \"values\": ${status_new:json}}}, {\"startDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1000"
+              },
+              {
+                "key": "sortBy",
+                "value": "[[\"startDate\",\"asc\"]]"
+              },
+              {
+                "key": "select",
+                "value": "total,elements/id,elements/subject,elements/project,elements/status,elements/type,elements/assignee,elements/responsible,elements/startDate,elements/dueDate"
+              }
+            ]
+          },
+          "root_selector": "_embedded.elements",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "ID",
+              "type": "number"
+            },
+            {
+              "selector": "subject",
+              "text": "Subject",
+              "type": "string"
+            },
+            {
+              "selector": "_links.project.title",
+              "text": "Project",
+              "type": "string"
+            },
+            {
+              "selector": "_links.type.title",
+              "text": "Type",
+              "type": "string"
+            },
+            {
+              "selector": "_links.status.title",
+              "text": "Status",
+              "type": "string"
+            },
+            {
+              "selector": "_links.assignee.title",
+              "text": "Assignee",
+              "type": "string"
+            },
+            {
+              "selector": "_links.responsible.title",
+              "text": "Accountable",
+              "type": "string"
+            },
+            {
+              "selector": "startDate",
+              "text": "Start",
+              "type": "string"
+            },
+            {
+              "selector": "dueDate",
+              "text": "Due",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": true,
+          "reducer": [
+            "count"
+          ],
+          "fields": [
+            "ID"
+          ],
+          "countRows": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "filterable": true,
+            "align": "auto",
+            "minWidth": 90
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Subject"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Assignee"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Accountable"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "ID": 0,
+              "Subject": 1,
+              "Project": 2,
+              "Type": 3,
+              "Status": 4,
+              "Assignee": 5,
+              "Accountable": 6,
+              "Start": 7,
+              "Due": 8
+            }
+          }
+        }
+      ],
+      "id": 16,
+      "gridPos": {
+        "x": 0,
+        "y": 60,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Due date without start date",
+      "description": "Open, due date set, start date missing.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}, {\"startDate\": {\"operator\": \"!*\", \"values\": []}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1000"
+              },
+              {
+                "key": "sortBy",
+                "value": "[[\"dueDate\",\"asc\"]]"
+              },
+              {
+                "key": "select",
+                "value": "total,elements/id,elements/subject,elements/project,elements/status,elements/type,elements/assignee,elements/responsible,elements/startDate,elements/dueDate"
+              }
+            ]
+          },
+          "root_selector": "_embedded.elements",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "ID",
+              "type": "number"
+            },
+            {
+              "selector": "subject",
+              "text": "Subject",
+              "type": "string"
+            },
+            {
+              "selector": "_links.project.title",
+              "text": "Project",
+              "type": "string"
+            },
+            {
+              "selector": "_links.type.title",
+              "text": "Type",
+              "type": "string"
+            },
+            {
+              "selector": "_links.status.title",
+              "text": "Status",
+              "type": "string"
+            },
+            {
+              "selector": "_links.assignee.title",
+              "text": "Assignee",
+              "type": "string"
+            },
+            {
+              "selector": "_links.responsible.title",
+              "text": "Accountable",
+              "type": "string"
+            },
+            {
+              "selector": "startDate",
+              "text": "Start",
+              "type": "string"
+            },
+            {
+              "selector": "dueDate",
+              "text": "Due",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": true,
+          "reducer": [
+            "count"
+          ],
+          "fields": [
+            "ID"
+          ],
+          "countRows": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "filterable": true,
+            "align": "auto",
+            "minWidth": 90
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Subject"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Assignee"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Accountable"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "ID": 0,
+              "Subject": 1,
+              "Project": 2,
+              "Type": 3,
+              "Status": 4,
+              "Assignee": 5,
+              "Accountable": 6,
+              "Start": 7,
+              "Due": 8
+            }
+          }
+        }
+      ],
+      "id": 17,
+      "gridPos": {
+        "x": 0,
+        "y": 68,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Start date without due date",
+      "description": null,
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"startDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}, {\"dueDate\": {\"operator\": \"!*\", \"values\": []}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1000"
+              },
+              {
+                "key": "sortBy",
+                "value": "[[\"startDate\",\"asc\"]]"
+              },
+              {
+                "key": "select",
+                "value": "total,elements/id,elements/subject,elements/project,elements/status,elements/type,elements/assignee,elements/responsible,elements/startDate,elements/dueDate"
+              }
+            ]
+          },
+          "root_selector": "_embedded.elements",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "ID",
+              "type": "number"
+            },
+            {
+              "selector": "subject",
+              "text": "Subject",
+              "type": "string"
+            },
+            {
+              "selector": "_links.project.title",
+              "text": "Project",
+              "type": "string"
+            },
+            {
+              "selector": "_links.type.title",
+              "text": "Type",
+              "type": "string"
+            },
+            {
+              "selector": "_links.status.title",
+              "text": "Status",
+              "type": "string"
+            },
+            {
+              "selector": "_links.assignee.title",
+              "text": "Assignee",
+              "type": "string"
+            },
+            {
+              "selector": "_links.responsible.title",
+              "text": "Accountable",
+              "type": "string"
+            },
+            {
+              "selector": "startDate",
+              "text": "Start",
+              "type": "string"
+            },
+            {
+              "selector": "dueDate",
+              "text": "Due",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": true,
+          "reducer": [
+            "count"
+          ],
+          "fields": [
+            "ID"
+          ],
+          "countRows": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "filterable": true,
+            "align": "auto",
+            "minWidth": 90
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Subject"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Assignee"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Accountable"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "ID": 0,
+              "Subject": 1,
+              "Project": 2,
+              "Type": 3,
+              "Status": 4,
+              "Assignee": 5,
+              "Accountable": 6,
+              "Start": 7,
+              "Due": 8
+            }
+          }
+        }
+      ],
+      "id": 18,
+      "gridPos": {
+        "x": 0,
+        "y": 76,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Duration over 90 days",
+      "description": "Column “Days” = due date − start date. Longest first.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "${DS_OPENPROJECT}"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "table",
+          "parser": "backend",
+          "url": "${openproject_url}/api/v3/work_packages",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "filters",
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"startDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}, {\"dueDate\": {\"operator\": \"<>d\", \"values\": [\"1900-01-01\", \"\"]}}]"
+              },
+              {
+                "key": "pageSize",
+                "value": "1000"
+              },
+              {
+                "key": "sortBy",
+                "value": "[[\"dueDate\",\"asc\"]]"
+              },
+              {
+                "key": "select",
+                "value": "total,elements/id,elements/subject,elements/project,elements/status,elements/type,elements/assignee,elements/responsible,elements/startDate,elements/dueDate"
+              }
+            ]
+          },
+          "root_selector": "_embedded.elements",
+          "columns": [
+            {
+              "selector": "id",
+              "text": "ID",
+              "type": "number"
+            },
+            {
+              "selector": "subject",
+              "text": "Subject",
+              "type": "string"
+            },
+            {
+              "selector": "_links.project.title",
+              "text": "Project",
+              "type": "string"
+            },
+            {
+              "selector": "_links.type.title",
+              "text": "Type",
+              "type": "string"
+            },
+            {
+              "selector": "_links.status.title",
+              "text": "Status",
+              "type": "string"
+            },
+            {
+              "selector": "_links.assignee.title",
+              "text": "Assignee",
+              "type": "string"
+            },
+            {
+              "selector": "_links.responsible.title",
+              "text": "Accountable",
+              "type": "string"
+            },
+            {
+              "selector": "startDate",
+              "text": "Start",
+              "type": "string"
+            },
+            {
+              "selector": "dueDate",
+              "text": "Due",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": true,
+          "reducer": [
+            "count"
+          ],
+          "fields": [
+            "ID"
+          ],
+          "countRows": true
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "filterable": true,
+            "align": "auto",
+            "minWidth": 90
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Subject"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open in OpenProject",
+                    "url": "${openproject_url}/work_packages/${__data.fields.ID}",
+                    "targetBlank": true
+                  }
+                ]
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Assignee"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Accountable"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Start"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Due"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Days"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "ID": 0,
+              "Subject": 1,
+              "Project": 2,
+              "Type": 3,
+              "Status": 4,
+              "Assignee": 5,
+              "Accountable": 6,
+              "Start": 7,
+              "Due": 8
+            }
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "Start",
+                "destinationType": "time",
+                "dateFormat": "YYYY-MM-DD"
+              },
+              {
+                "targetField": "Due",
+                "destinationType": "time",
+                "dateFormat": "YYYY-MM-DD"
+              }
+            ]
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Duration ms",
+            "replaceFields": false,
+            "binary": {
+              "left": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Due"
+                }
+              },
+              "operator": "-",
+              "right": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Start"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Days",
+            "replaceFields": false,
+            "binary": {
+              "left": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Duration ms"
+                }
+              },
+              "operator": "/",
+              "right": {
+                "fixed": "86400000"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Duration ms": true,
+              "Accountable": true
+            }
+          }
+        },
+        {
+          "id": "filterByValue",
+          "options": {
+            "type": "include",
+            "match": "all",
+            "filters": [
+              {
+                "fieldName": "Days",
+                "config": {
+                  "id": "greater",
+                  "options": {
+                    "value": 90
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Days",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "id": 19,
+      "gridPos": {
+        "x": 0,
+        "y": 84,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "${DS_OPENPROJECT}"
+      }
+    }
+  ]
+}

@@ -33,9 +33,15 @@ subjects.each do |pname, subs|
     r = rand
     status = r < 0.55 ? st['New'] : r < 0.75 ? st['In progress'] : r < 0.82 ? st['On hold'] : r < 0.95 ? st['Closed'] : st['Rejected']
     prio = [pr['Normal']] * 6 + [pr['Low']] * 2 + [pr['High']] * 2 + [pr['Immediate']]
-    due = rand < 0.35 ? nil : (now.to_date + rand(-40..60))
-    start = due && (due - rand(3..20))
-    wp = WorkPackage.new(project: p, type: types.sample, subject: subj, status: status, priority: prio.sample, author: users.sample,
+    due = rand < 0.3 ? nil : (now.to_date + rand(-40..60))
+    # mostly 3–20 days; some long runs, some missing start dates, a few start dates without due date
+    start = if due.nil? then (rand < 0.2 ? now.to_date + rand(-30..10) : nil)
+            elsif rand < 0.12 then nil
+            else due - (rand < 0.08 ? rand(95..150) : rand(3..20))
+            end
+    type = types.sample
+    start = due if type.name == 'Milestone'  # milestones have a single date in OpenProject
+    wp = WorkPackage.new(project: p, type: type, subject: subj, status: status, priority: prio.sample, author: users.sample,
                          assigned_to: rand < 0.25 ? nil : users.sample, responsible: rand < 0.4 ? nil : users.sample,
                          start_date: start, due_date: due)
     wp.save!(validate: false)

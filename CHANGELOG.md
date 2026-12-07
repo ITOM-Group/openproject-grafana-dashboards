@@ -3,6 +3,10 @@
 ## Unreleased
 
 - README: keywords section for search
+- New dashboard **Dates & deadlines**: overdue by age, due in 7/30 days, start passed but still “New”, incomplete schedules, duration over 90 days, matrices per project and assignee, work packages active in the time range
+- Click-through: key figures, bars, pie slices and matrix cells open the new **Details** dashboard with exactly those work packages (incl. “(nobody)” and without subprojects for project groups); *Reset filters* button in the header
+- Time picker in all dashboards, with a **Time range applies to** variable: no filter (default), due date, start date, active in range, created, updated
+- Tables show start and due date; column order fixed; “(nobody)” only in person columns; matrices show 0 instead of empty cells
 
 ## 1.0.0 – 2026-12-07
 

@@ -26,9 +26,9 @@ def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def test_three_dashboards_with_unique_uids():
-    assert len(FILES) == 3
-    assert len({load(f)['uid'] for f in FILES}) == 3
+def test_five_dashboards_with_unique_uids():
+    assert len(FILES) == 5
+    assert len({load(f)["uid"] for f in FILES}) == 5
 
 
 @pytest.mark.parametrize('path', FILES, ids=lambda p: p.name)

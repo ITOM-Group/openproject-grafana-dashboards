@@ -32,18 +32,6 @@
     },
     {
       "type": "panel",
-      "id": "barchart",
-      "name": "Bar chart",
-      "version": ""
-    },
-    {
-      "type": "panel",
-      "id": "piechart",
-      "name": "Pie chart",
-      "version": ""
-    },
-    {
-      "type": "panel",
       "id": "stat",
       "name": "Stat",
       "version": ""
@@ -69,9 +57,6 @@
   "time": {
     "from": "now-30d",
     "to": "now"
-  },
-  "timepicker": {
-    "hidden": true
   },
   "refresh": "15m",
   "schemaVersion": 41,
@@ -325,6 +310,51 @@
             "$__all"
           ]
         }
+      },
+      {
+        "type": "custom",
+        "name": "date_field",
+        "label": "Time range applies to",
+        "multi": false,
+        "includeAll": false,
+        "query": "no filter : status,Due date : dueDate,Start date : startDate,Active in range : datesInterval,Created : createdAt,Updated : updatedAt",
+        "options": [
+          {
+            "text": "no filter",
+            "value": "status",
+            "selected": true
+          },
+          {
+            "text": "Due date",
+            "value": "dueDate",
+            "selected": false
+          },
+          {
+            "text": "Start date",
+            "value": "startDate",
+            "selected": false
+          },
+          {
+            "text": "Active in range",
+            "value": "datesInterval",
+            "selected": false
+          },
+          {
+            "text": "Created",
+            "value": "createdAt",
+            "selected": false
+          },
+          {
+            "text": "Updated",
+            "value": "updatedAt",
+            "selected": false
+          }
+        ],
+        "current": {
+          "selected": true,
+          "text": "no filter",
+          "value": "status"
+        }
       }
     ]
   },
@@ -348,6 +378,16 @@
       "url": "${openproject_url}",
       "targetBlank": true,
       "icon": "external link"
+    },
+    {
+      "title": "Reset filters",
+      "type": "link",
+      "url": "/d/itomgroup-openproject-quality",
+      "icon": "bolt",
+      "tooltip": "Reset selection and time range to the defaults",
+      "targetBlank": false,
+      "includeVars": false,
+      "keepTime": false
     }
   ],
   "panels": [
@@ -373,7 +413,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"!*\", \"values\": []}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"!*\", \"values\": []}}]"
               },
               {
                 "key": "pageSize",
@@ -415,7 +455,13 @@
           "color": {
             "mode": "fixed",
             "fixedColor": "orange"
-          }
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Open%20without%20due%20date&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"!*\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
         },
         "overrides": []
       },
@@ -453,7 +499,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"!*\", \"values\": []}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"!*\", \"values\": []}}]"
               },
               {
                 "key": "pageSize",
@@ -495,7 +541,13 @@
           "color": {
             "mode": "fixed",
             "fixedColor": "orange"
-          }
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Open%20and%20unassigned&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"assignee\":{\"operator\":\"!*\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
         },
         "overrides": []
       },
@@ -533,7 +585,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"=\", \"values\": ${status_new:json}}}, {\"createdAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"=\", \"values\": ${status_new:json}}}, {\"createdAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
               },
               {
                 "key": "pageSize",
@@ -575,7 +627,13 @@
           "color": {
             "mode": "fixed",
             "fixedColor": "purple"
-          }
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=%E2%80%9CNew%E2%80%9D%20for%20%3E%2030%20days&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"=\",\"values\":${status_new:json}}},{\"createdAt\":{\"operator\":\"<t-\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
         },
         "overrides": []
       },
@@ -613,7 +671,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"updatedAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"updatedAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
               },
               {
                 "key": "pageSize",
@@ -655,7 +713,13 @@
           "color": {
             "mode": "fixed",
             "fixedColor": "purple"
-          }
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Unchanged%20for%20%3E%2030%20days&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"updatedAt\":{\"operator\":\"<t-\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
         },
         "overrides": []
       },
@@ -693,7 +757,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
               },
               {
                 "key": "pageSize",
@@ -735,7 +799,13 @@
           "color": {
             "mode": "fixed",
             "fixedColor": "red"
-          }
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Overdue&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"1\"]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
         },
         "overrides": []
       },
@@ -773,7 +843,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}]"
               },
               {
                 "key": "pageSize",
@@ -815,7 +885,13 @@
           "color": {
             "mode": "fixed",
             "fixedColor": "blue"
-          }
+          },
+          "links": [
+            {
+              "title": "Show work packages",
+              "url": "/d/itomgroup-openproject-details?var-title=Open%20total&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}"
+            }
+          ]
         },
         "overrides": []
       },
@@ -853,7 +929,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}]"
               },
               {
                 "key": "pageSize",
@@ -876,6 +952,11 @@
               "selector": "count",
               "text": "Open",
               "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
             }
           ]
         },
@@ -896,7 +977,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"!*\", \"values\": []}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"!*\", \"values\": []}}]"
               },
               {
                 "key": "pageSize",
@@ -919,6 +1000,11 @@
               "selector": "count",
               "text": "No due date",
               "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
             }
           ]
         },
@@ -939,7 +1025,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"!*\", \"values\": []}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"!*\", \"values\": []}}]"
               },
               {
                 "key": "pageSize",
@@ -962,6 +1048,11 @@
               "selector": "count",
               "text": "Unassigned",
               "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
             }
           ]
         },
@@ -982,7 +1073,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"=\", \"values\": ${status_new:json}}}, {\"createdAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"=\", \"values\": ${status_new:json}}}, {\"createdAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
               },
               {
                 "key": "pageSize",
@@ -1005,6 +1096,11 @@
               "selector": "count",
               "text": "“New” > 30 days",
               "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
             }
           ]
         },
@@ -1025,7 +1121,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"updatedAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"updatedAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
               },
               {
                 "key": "pageSize",
@@ -1048,6 +1144,11 @@
               "selector": "count",
               "text": "Unchanged > 30 days",
               "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
             }
           ]
         },
@@ -1068,7 +1169,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
               },
               {
                 "key": "pageSize",
@@ -1091,16 +1192,76 @@
               "selector": "count",
               "text": "Overdue",
               "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
             }
           ]
         }
       ],
       "transformations": [
         {
+          "id": "extractFields",
+          "options": {
+            "source": "Link",
+            "format": "regexp",
+            "regExp": "/(?<ref>\\d+)$/",
+            "replace": false
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "ref",
+                "destinationType": "number"
+              }
+            ]
+          }
+        },
+        {
           "id": "joinByField",
           "options": {
             "byField": "Value",
             "mode": "outer"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "gid",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "ref",
+                "ref A",
+                "ref B",
+                "ref C",
+                "ref D",
+                "ref E",
+                "ref F"
+              ]
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "op",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "gid"
+              ]
+            }
           }
         },
         {
@@ -1161,22 +1322,70 @@
               "options": {
                 "match": "null",
                 "result": {
-                  "text": "(nobody)"
-                }
-              }
-            },
-            {
-              "type": "special",
-              "options": {
-                "match": "empty",
-                "result": {
-                  "text": "(nobody)"
+                  "text": "0"
                 }
               }
             }
           ]
         },
         "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Project"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Open:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Open"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Open:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
+              }
+            ]
+          },
           {
             "matcher": {
               "id": "byName",
@@ -1194,6 +1403,15 @@
                 "value": {
                   "mode": "continuous-GrYlRd"
                 }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=No%20due%20date:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"!*\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
               }
             ]
           },
@@ -1214,6 +1432,15 @@
                 "value": {
                   "mode": "continuous-GrYlRd"
                 }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Unassigned:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"assignee\":{\"operator\":\"!*\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
               }
             ]
           },
@@ -1234,6 +1461,15 @@
                 "value": {
                   "mode": "continuous-GrYlRd"
                 }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=%E2%80%9CNew%E2%80%9D%20%3E%2030%20days:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"=\",\"values\":${status_new:json}}},{\"createdAt\":{\"operator\":\"<t-\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
               }
             ]
           },
@@ -1254,6 +1490,15 @@
                 "value": {
                   "mode": "continuous-GrYlRd"
                 }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Unchanged%20%3E%2030%20days:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"updatedAt\":{\"operator\":\"<t-\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
               }
             ]
           },
@@ -1274,6 +1519,88 @@
                 "value": {
                   "mode": "continuous-GrYlRd"
                 }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Overdue:%20${__data.fields.Project}&var-gfield=project&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"1\"]}}&var-date_field=${date_field}&${__url_time_range}&var-subprojects=false"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^(Link|ref|gid|op)( [A-Z])?$/"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "op"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "nan",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": -1000000000000000.0,
+                      "to": 1000000000000000.0,
+                      "result": {
+                        "text": "="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gid"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "mappings",
+                "value": []
               }
             ]
           }
@@ -1313,7 +1640,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"*\", \"values\": []}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"*\", \"values\": []}}]"
               },
               {
                 "key": "pageSize",
@@ -1336,6 +1663,11 @@
               "selector": "count",
               "text": "Open",
               "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
             }
           ]
         },
@@ -1356,7 +1688,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"*\", \"values\": []}}, {\"dueDate\": {\"operator\": \"!*\", \"values\": []}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"*\", \"values\": []}}, {\"dueDate\": {\"operator\": \"!*\", \"values\": []}}]"
               },
               {
                 "key": "pageSize",
@@ -1379,6 +1711,11 @@
               "selector": "count",
               "text": "No due date",
               "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
             }
           ]
         },
@@ -1399,7 +1736,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"=\", \"values\": ${status_new:json}}}, {\"assignee\": {\"operator\": \"*\", \"values\": []}}, {\"createdAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"=\", \"values\": ${status_new:json}}}, {\"assignee\": {\"operator\": \"*\", \"values\": []}}, {\"createdAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
               },
               {
                 "key": "pageSize",
@@ -1422,6 +1759,11 @@
               "selector": "count",
               "text": "“New” > 30 days",
               "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
             }
           ]
         },
@@ -1442,7 +1784,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"*\", \"values\": []}}, {\"updatedAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"*\", \"values\": []}}, {\"updatedAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
               },
               {
                 "key": "pageSize",
@@ -1465,6 +1807,11 @@
               "selector": "count",
               "text": "Unchanged > 30 days",
               "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
             }
           ]
         },
@@ -1485,7 +1832,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"*\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"*\", \"values\": []}}, {\"dueDate\": {\"operator\": \"<t-\", \"values\": [\"1\"]}}]"
               },
               {
                 "key": "pageSize",
@@ -1508,16 +1855,75 @@
               "selector": "count",
               "text": "Overdue",
               "type": "number"
+            },
+            {
+              "selector": "_links.valueLink.0.href",
+              "text": "Link",
+              "type": "string"
             }
           ]
         }
       ],
       "transformations": [
         {
+          "id": "extractFields",
+          "options": {
+            "source": "Link",
+            "format": "regexp",
+            "regExp": "/(?<ref>\\d+)$/",
+            "replace": false
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "fields": {},
+            "conversions": [
+              {
+                "targetField": "ref",
+                "destinationType": "number"
+              }
+            ]
+          }
+        },
+        {
           "id": "joinByField",
           "options": {
             "byField": "Value",
             "mode": "outer"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "gid",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "ref",
+                "ref A",
+                "ref B",
+                "ref C",
+                "ref D",
+                "ref E"
+              ]
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "alias": "op",
+            "replaceFields": false,
+            "reduce": {
+              "reducer": "firstNotNull",
+              "include": [
+                "gid"
+              ]
+            }
           }
         },
         {
@@ -1576,22 +1982,70 @@
               "options": {
                 "match": "null",
                 "result": {
-                  "text": "(nobody)"
-                }
-              }
-            },
-            {
-              "type": "special",
-              "options": {
-                "match": "empty",
-                "result": {
-                  "text": "(nobody)"
+                  "text": "0"
                 }
               }
             }
           ]
         },
         "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Person"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "empty",
+                      "result": {
+                        "text": "(nobody)"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Open:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Open"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Open:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
           {
             "matcher": {
               "id": "byName",
@@ -1609,6 +2063,15 @@
                 "value": {
                   "mode": "continuous-GrYlRd"
                 }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=No%20due%20date:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"!*\",\"values\":[]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
               }
             ]
           },
@@ -1629,6 +2092,15 @@
                 "value": {
                   "mode": "continuous-GrYlRd"
                 }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=%E2%80%9CNew%E2%80%9D%20%3E%2030%20days:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"=\",\"values\":${status_new:json}}},{\"createdAt\":{\"operator\":\"<t-\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
               }
             ]
           },
@@ -1649,6 +2121,15 @@
                 "value": {
                   "mode": "continuous-GrYlRd"
                 }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Unchanged%20%3E%2030%20days:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"updatedAt\":{\"operator\":\"<t-\",\"values\":[\"30\"]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
               }
             ]
           },
@@ -1669,6 +2150,88 @@
                 "value": {
                   "mode": "continuous-GrYlRd"
                 }
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Show work packages",
+                    "url": "/d/itomgroup-openproject-details?var-title=Overdue:%20${__data.fields.Person}&var-gfield=assignee&var-gop=${__data.fields.op}&var-gvalue=${__data.fields.gid}&var-filter={\"project\":{\"operator\":\"=\",\"values\":${project:json}}},{\"status\":{\"operator\":\"o\",\"values\":[]}},{\"dueDate\":{\"operator\":\"<t-\",\"values\":[\"1\"]}}&var-date_field=${date_field}&${__url_time_range}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^(Link|ref|gid|op)( [A-Z])?$/"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "op"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "special",
+                    "options": {
+                      "match": "nan",
+                      "result": {
+                        "text": "!*"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": -1000000000000000.0,
+                      "to": 1000000000000000.0,
+                      "result": {
+                        "text": "="
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gid"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "mappings",
+                "value": []
               }
             ]
           }
@@ -1708,7 +2271,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"=\", \"values\": ${status_new:json}}}, {\"createdAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"=\", \"values\": ${status_new:json}}}, {\"createdAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
               },
               {
                 "key": "pageSize",
@@ -1792,7 +2355,8 @@
         "defaults": {
           "custom": {
             "filterable": true,
-            "align": "auto"
+            "align": "auto",
+            "minWidth": 90
           }
         },
         "overrides": [
@@ -1840,7 +2404,7 @@
               },
               {
                 "id": "custom.minWidth",
-                "value": 320
+                "value": 260
               }
             ]
           },
@@ -1960,7 +2524,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"updatedAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"updatedAt\": {\"operator\": \"<t-\", \"values\": [\"30\"]}}]"
               },
               {
                 "key": "pageSize",
@@ -2044,7 +2608,8 @@
         "defaults": {
           "custom": {
             "filterable": true,
-            "align": "auto"
+            "align": "auto",
+            "minWidth": 90
           }
         },
         "overrides": [
@@ -2092,7 +2657,7 @@
               },
               {
                 "id": "custom.minWidth",
-                "value": 320
+                "value": 260
               }
             ]
           },
@@ -2212,7 +2777,7 @@
             "params": [
               {
                 "key": "filters",
-                "value": "[{\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"!*\", \"values\": []}}]"
+                "value": "[{\"${date_field}\": {\"operator\": \"<>d\", \"values\": [\"${__from:date:YYYY-MM-DD}\", \"${__to:date:YYYY-MM-DD}\"]}}, {\"project\": {\"operator\": \"=\", \"values\": ${project:json}}}, {\"status\": {\"operator\": \"o\", \"values\": []}}, {\"assignee\": {\"operator\": \"!*\", \"values\": []}}]"
               },
               {
                 "key": "pageSize",
@@ -2296,7 +2861,8 @@
         "defaults": {
           "custom": {
             "filterable": true,
-            "align": "auto"
+            "align": "auto",
+            "minWidth": 90
           }
         },
         "overrides": [
@@ -2344,7 +2910,7 @@
               },
               {
                 "id": "custom.minWidth",
-                "value": 320
+                "value": 260
               }
             ]
           },

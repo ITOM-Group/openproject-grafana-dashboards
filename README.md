@@ -1,6 +1,6 @@
 # OpenProject dashboards for Grafana
 
-Three linked Grafana dashboards for [OpenProject](https://www.openproject.org/) work packages, published by **ITOM Group**.
+Five linked Grafana dashboards for [OpenProject](https://www.openproject.org/) work packages, published by **ITOM Group**.
 They read live from the OpenProject API v3 through the [Infinity datasource](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/).
 Nothing is copied or stored, and nothing is written to OpenProject.
 
@@ -9,10 +9,12 @@ Nothing is copied or stored, and nothing is written to OpenProject.
 | **OpenProject – Work packages** | Open, in progress, overdue, unassigned, new (30 days) and closed work packages; breakdown by project, assignee, status, type and priority; lists of overdue, high-priority and all open work packages |
 | **OpenProject – Data quality & housekeeping** | Open work packages without a due date or assignee, “New” for more than 30 days, unchanged for more than 30 days, overdue; a matrix per project and per assignee; clean-up lists |
 | **OpenProject – My tasks** | For a selected person: assigned, in progress, overdue, due in 14 days, high priority, accountable |
+| **OpenProject – Dates & deadlines** | Overdue (total, > 7 days, > 30 days), due in 7 and 30 days, start passed but still “New”, due date without start date and vice versa, duration over 90 days, active in the time range; matrix per project and per assignee; work packages active in the selected time range |
+| **OpenProject – Details** | Target of every click: the work packages behind a key figure, bar, pie slice or matrix cell, with breakdowns by project, assignee and status |
 
 ![Work packages](screenshots/work-packages.png)
 
-More screenshots: [data quality](screenshots/data-quality-full.png), [my tasks](screenshots/my-tasks-full.png), [work packages, full page](screenshots/work-packages-full.png). All screenshots show fictional demo data.
+More screenshots: [data quality](screenshots/data-quality-full.png), [my tasks](screenshots/my-tasks-full.png), [dates & deadlines](screenshots/dates-full.png), [details after a click](screenshots/details.png), [work packages, full page](screenshots/work-packages-full.png). All screenshots show fictional demo data.
 
 Counts and breakdowns are computed by OpenProject (`total`, `groupBy`), and lists request only the fields they show, so responses stay small even with many work packages. IDs and subjects in tables link to the work package in OpenProject.
 
@@ -28,7 +30,7 @@ Counts and breakdowns are computed by OpenProject (`total`, `groupBy`), and list
 2. **Add an Infinity datasource in Grafana** (*Connections → Data sources → Add → Infinity*):
    - *Authentication*: **Basic Authentication**, user name `apikey`, password = the API token
    - *Allowed hosts*: your OpenProject URL, e.g. `https://openproject.example.com`
-3. **Import the dashboards** (*Dashboards → New → Import*), either by ID from grafana.com or by uploading the JSON files from [`dashboards/`](dashboards/). Choose the datasource from step 2 and enter your OpenProject URL **without a trailing slash**. Import all three so the links between them work.
+3. **Import the dashboards** (*Dashboards → New → Import*), either by ID from grafana.com or by uploading the JSON files from [`dashboards/`](dashboards/). Choose the datasource from step 2 and enter your OpenProject URL **without a trailing slash**. Import all five so the links between them work: every click opens *OpenProject – Details*.
 
 ## Adapting to your OpenProject
 
@@ -44,6 +46,17 @@ If your statuses or priorities have other names, for example in a German install
 
 “Open” and “closed” use the status flags configured in OpenProject, so they need no adaptation.
 
+## Click-through
+
+Click a key figure, a bar, a pie slice or a cell of a matrix to open **OpenProject – Details** with exactly those work packages. Project, person, time range and *Time range applies to* are passed along. Its breakdowns are clickable again to narrow down further; the browser’s back button returns to where you came from. *Reset filters* in the dashboard header restores the default selection and time range.
+
+“Duration > 90 days” is computed in Grafana; its click opens the matching table full screen instead.
+
+## Time range
+
+The time picker filters by the date chosen in the **Time range applies to** variable: *no filter* (default), *Due date*, *Start date*, *Active in range* (start–due overlaps the range), *Created* or *Updated*.
+Panels that already filter by that date keep their own condition, e.g. “Overdue” ignores the time range when it applies to the due date.
+
 ## Known limits
 
 - **Archived projects** are not offered in the project filter, because OpenProject rejects them in work package filters.
@@ -51,6 +64,7 @@ If your statuses or priorities have other names, for example in a German install
 - The OpenProject API cannot group by date and does not return a closing date. Trends over time would need a separate collector and are not included.
 - A table with no matching work packages shows “No data”. That is not an error.
 - Milestones have a single date in OpenProject (`date`), so their Start and Due cells stay empty in the lists.
+- “Duration over 90 days” is computed in Grafana from the list of open work packages with both dates, so it shares the 1,000 row limit.
 
 ## Checks
 
