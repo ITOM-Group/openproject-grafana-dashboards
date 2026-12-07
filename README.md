@@ -71,6 +71,10 @@ The screenshots come from a throwaway OpenProject container filled with [`demo/s
 
 ITOM Group offers setup, adaptation to your OpenProject configuration and further reporting, e.g. combining OpenProject with time tracking.
 
+## Keywords
+
+OpenProject Grafana integration, OpenProject dashboard, OpenProject reporting, OpenProject metrics, OpenProject KPIs, OpenProject analytics, OpenProject API v3, OpenProject REST API, Grafana Infinity plugin, Grafana JSON API, Grafana project management dashboard, work package overview, overdue tasks, unassigned tasks, stale tasks, backlog hygiene, backlog cleanup, task due dates, team workload, my tasks dashboard, project portfolio overview, project status report, management dashboard, Jira alternative reporting, open source project management, self-hosted project management, GDPR-friendly reporting, Projektmanagement Dashboard, Projektcontrolling, Arbeitspakete Auswertung, OpenProject Auswertung, OpenProject Berichte, Aufgabenübersicht, überfällige Aufgaben
+
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE).

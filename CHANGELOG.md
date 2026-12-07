@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README: keywords section for search
+
 ## 1.0.0 – 2026-12-07
 
 First public release by ITOM Group.
